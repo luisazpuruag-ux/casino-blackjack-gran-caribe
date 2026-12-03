@@ -1,27 +1,751 @@
 
-* {
-    box-sizing: border-box;
-}
+/* =========================================
+   CASINO GRAN CARIBE - DISEÑO PREMIUM
+   ========================================= */
 
-html {
-    min-width: 320px;
-    min-height: 100%;
+:root {
+    --casino-bg: #080e0b;
+    --casino-panel: #111d17;
+    --casino-panel-light: #182820;
+    --casino-green: #075c3b;
+    --casino-green-light: #0c8050;
+    --casino-gold: #d9b76b;
+    --casino-gold-light: #f3dc9d;
+    --casino-text: #f5f2e9;
+    --casino-muted: #aebbb2;
+    --casino-red: #c83d43;
+    --casino-border: rgba(217, 183, 107, 0.28);
 }
 
 body {
-    margin: 0;
-    min-width: 320px;
-    min-height: 100vh;
-    background: #101612;
+    color: var(--casino-text);
+    background:
+        radial-gradient(ellipse at top, #183426 0%, #080e0b 65%);
+    font-family: "Segoe UI", Arial, sans-serif;
 }
 
 button,
-input {
+input,
+select {
     font: inherit;
 }
 
+button {
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.casino {
+    width: min(1450px, 100%);
+    margin: 0 auto;
+    padding: 30px;
+}
+
+/* ENCABEZADO */
+
+.casino-header {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 35px;
+    padding: 25px 35px;
+    margin-bottom: 30px;
+    background: linear-gradient(135deg, #17251d, #0c1510);
+    border: 1px solid var(--casino-border);
+    border-radius: 18px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.35);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.brand-icon {
+    color: var(--casino-gold);
+    font-size: 45px;
+    text-shadow: 0 0 18px rgba(217, 183, 107, 0.4);
+}
+
+.brand h1 {
+    margin: 0;
+    color: var(--casino-gold-light);
+    font-size: clamp(30px, 4vw, 52px);
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.brand p {
+    margin: 5px 0 0;
+    color: var(--casino-muted);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+.player-info,
+.balance {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.player-info span,
+.balance span {
+    color: var(--casino-muted);
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+.player-info strong {
+    color: white;
+    font-size: 19px;
+}
+
+.balance {
+    padding: 13px 20px;
+    background: rgba(7, 92, 59, 0.25);
+    border: 1px solid var(--casino-border);
+    border-radius: 12px;
+}
+
+.balance strong {
+    color: var(--casino-gold-light);
+    font-size: 25px;
+}
+
+.balance small {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* DISTRIBUCIÓN PRINCIPAL */
+
+.game-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(300px, 0.8fr);
+    align-items: start;
+    gap: 25px;
+}
+
+/* MESA DE BLACKJACK */
+
+.table-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 680px;
+    padding: 40px 25px 30px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at center, #11734b 0%, #075333 55%, #063a28 100%);
+    border: 10px solid #30251a;
+    border-radius: 190px 190px 45px 45px;
+    outline: 2px solid var(--casino-gold);
+    box-shadow:
+        inset 0 0 0 3px rgba(217, 183, 107, 0.35),
+        inset 0 0 65px rgba(0, 0, 0, 0.35),
+        0 20px 45px rgba(0, 0, 0, 0.45);
+}
+
+.table-decoration {
+    position: absolute;
+    inset: 15px;
+    pointer-events: none;
+    border: 1px solid rgba(243, 220, 157, 0.35);
+    border-radius: 180px 180px 35px 35px;
+}
+
+.dealer-area,
+.player-area,
+.table-center,
+.bet-display {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+}
+
+.dealer-area h2,
+.player-area h2 {
+    margin: 0 0 20px;
+    color: var(--casino-gold-light);
+    font-size: 21px;
+    letter-spacing: 4px;
+    text-shadow: 0 2px 5px #000;
+}
+
+.cards {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-height: 145px;
+}
+
+/* CARTAS */
+
+.playing-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 92px;
+    height: 132px;
+    flex: 0 0 auto;
+    background: linear-gradient(145deg, #ffffff, #e9e7df);
+    border: 2px solid #ffffff;
+    border-radius: 10px;
+    box-shadow:
+        0 7px 14px rgba(0, 0, 0, 0.4),
+        inset 0 0 0 2px rgba(0, 0, 0, 0.04);
+    animation: card-arrive 0.35s ease both;
+}
+
+.card-rank {
+    font-size: 35px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.card-suit {
+    margin-top: 5px;
+    font-size: 39px;
+    line-height: 1;
+}
+
+.playing-card.red {
+    color: #c62832;
+}
+
+.playing-card.black {
+    color: #17221b;
+}
+
+.card-back {
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #102c50,
+            #102c50 5px,
+            #1e4775 5px,
+            #1e4775 10px
+        );
+    border: 3px solid #f2d58a;
+}
+
+.card-back-pattern {
+    display: grid;
+    place-items: center;
+    width: 75%;
+    height: 82%;
+    color: #f2d58a;
+    font-size: 45px;
+    border: 2px solid #f2d58a;
+    border-radius: 5px;
+}
+
+@keyframes card-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(-15px) rotate(-4deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(0);
+    }
+}
+
+.hand-total {
+    display: inline-block;
+    padding: 8px 18px;
+    margin: 15px 0 0;
+    color: var(--casino-gold-light);
+    font-size: 18px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(243, 220, 157, 0.3);
+    border-radius: 30px;
+}
+
+.empty-cards {
+    color: #d3e4d8;
+    font-size: 15px;
+}
+
+/* CENTRO DE LA MESA */
+
+.table-center {
+    padding: 10px;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 4px;
+}
+
+.casino-emblem {
+    display: block;
+    color: var(--casino-gold-light);
+    font-size: 40px;
+    text-shadow: 0 0 18px rgba(243, 220, 157, 0.5);
+}
+
+.table-center p {
+    margin: 5px 0;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.table-center span:last-child {
+    font-size: 11px;
+}
+
+/* APUESTA */
+
+.bet-display {
+    padding: 13px 28px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--casino-gold);
+    border-radius: 40px;
+}
+
+.bet-display span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--casino-muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.bet-display strong {
+    color: var(--casino-gold-light);
+    font-size: 22px;
+}
+
+/* PANEL LATERAL */
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.result-panel,
+.action-panel,
+.stats-panel,
+.money-panel,
+.settings-panel,
+.history-panel {
+    padding: 22px;
+    background: linear-gradient(145deg, #17251d, #101a14);
+    border: 1px solid var(--casino-border);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.result-panel > span {
+    color: var(--casino-muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.result-panel h2 {
+    margin: 10px 0;
+    color: var(--casino-gold-light);
+    font-size: 21px;
+}
+
+.result-panel p {
+    margin-bottom: 0;
+    color: var(--casino-muted);
+    line-height: 1.5;
+}
+
+.action-panel h3,
+.stats-panel h3,
+.settings-panel h3,
+.history-panel h3 {
+    margin: 0 0 18px;
+    color: var(--casino-gold-light);
+    font-size: 17px;
+    letter-spacing: 1.5px;
+}
+
+.action-panel label,
+.settings-panel label {
+    display: block;
+    margin: 12px 0 7px;
+    color: var(--casino-muted);
+    font-size: 13px;
+}
+
+.action-panel input,
+.settings-panel input,
+.settings-panel select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    color: white;
+    background: #09120d;
+    border: 1px solid var(--casino-border);
+    border-radius: 8px;
+}
+
+.action-panel p {
+    color: var(--casino-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* BOTONES */
+
+.btn-primary,
+.btn-secondary {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 15px;
+    margin-top: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.btn-primary {
+    color: #17140d;
+    background: linear-gradient(135deg, #f3dc9d, #c69b45);
+    border: 1px solid #f8e5b2;
+    box-shadow: 0 5px 15px rgba(198, 155, 69, 0.2);
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #fff0bd, #e0b85f);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(198, 155, 69, 0.3);
+}
+
+.btn-secondary {
+    color: white;
+    background: #203c2d;
+    border: 1px solid #42664e;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: #2c5940;
+    transform: translateY(-2px);
+}
+
+/* ESTADÍSTICAS */
+
+.stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.stat-row:last-child {
+    border-bottom: none;
+}
+
+.stat-row span,
+.money-panel span {
+    color: var(--casino-muted);
+    font-size: 13px;
+}
+
+.stat-row strong {
+    color: var(--casino-gold-light);
+    font-size: 15px;
+}
+
+.money-panel {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.money-panel > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.money-panel strong {
+    font-size: 19px;
+}
+
+.positive {
+    color: #61d69a;
+}
+
+.negative {
+    color: #ed7777;
+}
+
+/* HISTORIAL */
+
+.history-panel {
+    margin-top: 25px;
+    overflow: hidden;
+}
+
+.history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.history-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.history-table th {
+    padding: 14px 12px;
+    color: var(--casino-gold-light);
+    background: #0b1510;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.history-table td {
+    padding: 13px 12px;
+    color: var(--casino-text);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13px;
+}
+
+.history-table tbody tr:hover {
+    background: rgba(217, 183, 107, 0.07);
+}
+
+.history-table .playing-card {
+    display: inline-flex;
+    width: 31px;
+    height: 45px;
+    margin: 2px;
+    border-radius: 4px;
+}
+
+.history-table .card-rank {
+    font-size: 13px;
+}
+
+.history-table .card-suit {
+    margin-top: 2px;
+    font-size: 13px;
+}
+
+.history-table .card-back-pattern {
+    font-size: 15px;
+}
+
+/* PIE DE PÁGINA */
+
+.casino-footer {
+    padding: 25px 10px 10px;
+    color: var(--casino-muted);
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.casino-footer p {
+    color: var(--casino-gold);
+    font-weight: 700;
+}
+
+/* ACCESIBILIDAD */
+
 button:focus-visible,
-input:focus-visible {
-    outline: 3px solid #f0d17c;
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--casino-gold-light);
     outline-offset: 3px;
+}
+
+/* TABLETS */
+
+@media (max-width: 1000px) {
+    .casino {
+        padding: 18px;
+    }
+
+    .casino-header {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    .brand {
+        grid-column: 1 / -1;
+    }
+
+    .game-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .table-area {
+        min-height: 620px;
+    }
+
+    .control-panel {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .result-panel,
+    .action-panel {
+        grid-column: span 1;
+    }
+}
+
+/* CELULARES */
+
+@media (max-width: 600px) {
+    .casino {
+        padding: 12px;
+    }
+
+    .casino-header {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .brand {
+        grid-column: auto;
+        gap: 12px;
+    }
+
+    .brand-icon {
+        font-size: 32px;
+    }
+
+    .brand h1 {
+        font-size: 30px;
+        letter-spacing: 3px;
+    }
+
+    .brand p {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .player-info,
+    .balance {
+        padding: 12px;
+    }
+
+    .table-area {
+        min-height: 570px;
+        padding: 35px 12px 25px;
+        border-width: 6px;
+        border-radius: 100px 100px 25px 25px;
+    }
+
+    .table-decoration {
+        inset: 9px;
+        border-radius: 90px 90px 20px 20px;
+    }
+
+    .dealer-area h2,
+    .player-area h2 {
+        font-size: 16px;
+        letter-spacing: 2px;
+    }
+
+    .cards {
+        gap: 7px;
+        min-height: 110px;
+    }
+
+    .playing-card {
+        width: 67px;
+        height: 100px;
+        border-radius: 7px;
+    }
+
+    .card-rank {
+        font-size: 27px;
+    }
+
+    .card-suit {
+        font-size: 29px;
+    }
+
+    .card-back-pattern {
+        font-size: 30px;
+    }
+
+    .table-center {
+        letter-spacing: 2px;
+    }
+
+    .table-center p {
+        font-size: 13px;
+    }
+
+    .table-center span:last-child {
+        font-size: 9px;
+    }
+
+    .hand-total {
+        font-size: 14px;
+    }
+
+    .bet-display {
+        padding: 10px 20px;
+    }
+
+    .control-panel {
+        display: flex;
+    }
+
+    .result-panel,
+    .action-panel,
+    .stats-panel,
+    .money-panel,
+    .settings-panel,
+    .history-panel {
+        padding: 17px;
+    }
+
+    .money-panel {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-panel {
+        padding: 15px;
+    }
+
+    .history-table th,
+    .history-table td {
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+}
+
+/* REDUCCIÓN DE MOVIMIENTO */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
 }
