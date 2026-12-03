@@ -9,8 +9,6 @@ import { BlackjackService } from "../services/BlackjackService";
 import { DealerService } from "../services/DealerService";
 import { BettingService } from "../services/BettingService";
 import { SettlementService } from "../services/SettlementService";
-import { StatisticsService } from "../services/StatisticsService";
-
 import {
     StorageService,
     type TableSettings
@@ -509,8 +507,7 @@ export class GameController {
             settlement.balanceChange;
 
         // Actualiza las estadísticas
-        this.player = StatisticsService.updateStatistics(
-            this.player,
+        this.updateStatistics(
             result,
             newBalance,
             settlement.amountWon,
@@ -560,5 +557,39 @@ export class GameController {
         }
 
         return this.currentGame;
+    }
+
+    private updateStatistics(
+        result: GameResult,
+        newBalance: number,
+        amountWon: number,
+        amountLost: number
+    ): void {
+        const won = result === "won" || result === "blackjack";
+        const lost = result === "lost";
+
+        const streakType = won ? "win" : lost ? "loss" : "none";
+        const currentStreak =
+            streakType === "none"
+                ? 0
+                : this.player.currentStreakType === streakType
+                    ? this.player.currentStreak + 1
+                    : 1;
+
+        this.player = {
+            ...this.player,
+            balance: newBalance,
+            handsPlayed: this.player.handsPlayed + 1,
+            handsWon: this.player.handsWon + (won ? 1 : 0),
+            handsLost: this.player.handsLost + (lost ? 1 : 0),
+            handsTied: this.player.handsTied + (result === "push" ? 1 : 0),
+            blackjacks: this.player.blackjacks + (result === "blackjack" ? 1 : 0),
+            totalWon: this.player.totalWon + amountWon,
+            totalLost: this.player.totalLost + amountLost,
+            currentStreak,
+            currentStreakType: streakType,
+            bestStreak: Math.max(this.player.bestStreak, currentStreak),
+            highestBalance: Math.max(this.player.highestBalance, newBalance)
+        };
     }
 }
